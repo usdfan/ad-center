@@ -1,0 +1,53 @@
+<div class="usdfan-admin-wrap" id="usdfan_admin_page">
+  <div class="usdfan-admin-header">
+    <div>
+      <h2>{{! it.title || '竞价广告中心' }} <span class="usdfan-admin-ver" data-uad-curver>v{{! it.version || '' }}</span></h2>
+      <p>实时竞价排位、24h 滚动自动扣费、UID 黑名单与 GitHub 云端在线热更新管理。</p>
+    </div>
+    <div class="usdfan-admin-head-actions">
+      <a class="adminx-btn adminx-btn-secondary" href="#page=module-settings&platform=pc&type=page&module=usdfan-pc-page-ad-center">
+        <i class="remix-icon ri-settings-3-line"></i> 路由与标题设置
+      </a>
+      <a class="adminx-btn adminx-btn-primary" href="{{! it.route || '/ad-center' }}/manage" target="_blank" rel="noopener">
+        <i class="remix-icon ri-external-link-line"></i> 打开前台广告工作台
+      </a>
+    </div>
+  </div>
+
+  <div class="usdfan-admin-card">
+    <div class="usdfan-admin-card-head">
+      <div>
+        <h3>GitHub 在线检测与一键热更新</h3>
+        <p>更新源：<a href="{{! it.repo_url || 'https://github.com/usdfan/ad-center' }}/releases" target="_blank" rel="noopener noreferrer">{{! it.repo || 'usdfan/ad-center' }} Releases</a>（推送新版本至 GitHub 后无需手动下载上传 .lsmod，在此一键升级并热重载 Wasm）</p>
+      </div>
+      <button type="button" class="adminx-btn adminx-btn-secondary" data-uad-action="check-update">
+        <i class="remix-icon ri-refresh-line"></i> 检查更新
+      </button>
+    </div>
+    <div class="usdfan-admin-update-body" data-uad-update-box>
+      <span class="usdfan-admin-muted">正在检查 GitHub 最新版本…</span>
+    </div>
+  </div>
+
+  <div class="usdfan-admin-card">
+    <h3>快捷管理入口</h3>
+    <div class="usdfan-admin-links">
+      <a href="{{! it.route || '/ad-center' }}/manage" target="_blank" rel="noopener">
+        <i class="remix-icon ri-radar-line"></i>
+        <div><strong>全站在投监控</strong><span>查看实时竞价队列与违规一键拉黑</span></div>
+      </a>
+      <a href="{{! it.route || '/ad-center' }}/slots" target="_blank" rel="noopener">
+        <i class="remix-icon ri-equalizer-line"></i>
+        <div><strong>版位与底价设置</strong><span>结算币种（当前：{{! it.currency_name || '-' }}）与起投日预算</span></div>
+      </a>
+      <a href="{{! it.route || '/ad-center' }}/blacklist" target="_blank" rel="noopener">
+        <i class="remix-icon ri-forbid-2-line"></i>
+        <div><strong>UID 黑名单管理</strong><span>查看、添加或解除违规用户限制</span></div>
+      </a>
+      <a href="{{! it.route || '/ad-center' }}/logs" target="_blank" rel="noopener">
+        <i class="remix-icon ri-file-list-3-line"></i>
+        <div><strong>操作与扣费审计日志</strong><span>核查自动续费、补差抢位与素材修改快照</span></div>
+      </a>
+    </div>
+  </div>
+</div>

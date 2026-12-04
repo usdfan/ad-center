@@ -17,6 +17,18 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Verify manifest.json and Cargo.toml version sync
+        id: meta
+        run: |
+          M_VER=$(python3 -c 'import json; print(json.load(open("manifest.json"))["module"]["version"])')
+          C_VER=$(python3 -c 'import re; print(re.search(r"^version\s*=\s*\"([^\"]+)\"", open("Cargo.toml").read(), re.M).group(1))')
+          if [ "$M_VER" != "$C_VER" ]; then
+            echo "Version mismatch: manifest.json=$M_VER vs Cargo.toml=$C_VER"
+            exit 1
+          fi
+          echo "version=$M_VER" >> "$GITHUB_OUTPUT"
+          echo "tag=v$M_VER" >> "$GITHUB_OUTPUT"
+
       - name: Install Rust toolchain (wasm32-wasip2)
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -62,10 +74,13 @@ jobs:
             *.lsmod
             backend/module.wasm
 
-      - name: Publish GitHub Release on version tag
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Auto-publish GitHub Release for online updates
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/v'))
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: ${{ steps.meta.outputs.tag }}
+          generate_release_notes: true
           files: |
             *.lsmod
             backend/module.wasm
