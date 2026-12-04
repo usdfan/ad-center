@@ -699,7 +699,7 @@
         '<form class="usdfan-ad-modal-form">' +
         '<p class="usdfan-ad-text-warn">' + t('拉黑后将立即强制下架该用户名下所有广告（当期已扣费用不退），且永久禁止该 UID 再次创建或恢复任何广告。') + '</p>' +
         '<label class="usdfan-ad-field"><span>' + t('目标用户 UID') + '</span><input type="number" name="target_user_id" min="1" step="1" value="' + (presetUid ? Number(presetUid) : '') + '"' + (presetUid ? ' readonly' : '') + ' required placeholder="输入用户数字 UID"></label>' +
-        '<label class="usdfan-ad-field"><span>' + t('违规原因（必填，将记录审计日志并通知该用户）') + '</span><textarea name="reason" rows="3" maxlength="500" required placeholder="' + e(t('例如：投放虚假仿冒钓鱼链接')) + '"></textarea></label>' +
+        '<label class="usdfan-ad-field"><span>' + t('违规原因（必填，将记录审计日志并通知该用户）') + '</span><textarea name="reason" rows="3" maxlength="500" required placeholder="' + e(t('填写违规情况或下架原因')) + '"></textarea></label>' +
         '<div class="usdfan-ad-modal-actions">' +
         '<button type="button" class="usdfan-ad-btn usdfan-ad-btn-secondary" data-modal-close>' + t('取消') + '</button>' +
         '<button type="submit" class="usdfan-ad-btn usdfan-ad-btn-danger" data-modal-submit>' + t('确认下架并永久拉黑') + '</button>' +

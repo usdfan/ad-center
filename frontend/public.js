@@ -253,7 +253,7 @@
         '</div>' +
         '<label class="usdfan-ad-field">' +
         '<span>' + t('广告标题') + '</span>' +
-        '<input type="text" name="title" maxlength="80" value="' + e(state.creative.title) + '" placeholder="' + e(t('例如：香港实体 U 卡 0 开卡费极速下卡')) + '" required>' +
+        '<input type="text" name="title" maxlength="80" value="' + e(state.creative.title) + '" placeholder="' + e(t('填写推广标题')) + '" required>' +
         '</label>' +
         '<div class="usdfan-ad-field">' +
         '<span>' + t('推广配图') + '</span>' +
