@@ -159,12 +159,36 @@ pub struct CurrencyMeta {
     pub decimals: u32,
 }
 
+/// Built-in `users_rank` cumulative stat counters returned by `currency.list` that are NOT spendable wallet currencies.
+const NON_SPENDABLE_STAT_KEYS: &[&str] = &[
+    "exp",
+    "vip_number",
+    "reward_credit",
+    "reward_money",
+    "recharge_credit",
+    "recharge_money",
+    "sign",
+    "charm",
+    "task",
+    "invite",
+    "online",
+    "gift_credit",
+];
+
+pub fn is_spendable_currency_key(key: &str) -> bool {
+    let trimmed = key.trim();
+    !trimmed.is_empty() && !NON_SPENDABLE_STAT_KEYS.contains(&trimmed)
+}
+
 pub fn list_currencies() -> Result<Vec<CurrencyMeta>, String> {
     let raw = call("currency.list", &json!({}))?;
     let mut list = Vec::new();
     if let Some(arr) = raw.as_array() {
         for item in arr {
             if let Some(key) = item["key"].as_str() {
+                if !is_spendable_currency_key(key) {
+                    continue;
+                }
                 list.push(CurrencyMeta {
                     key: key.to_string(),
                     name: item["name"].as_str().unwrap_or(key).to_string(),

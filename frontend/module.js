@@ -308,31 +308,39 @@
       });
   };
 
-  // Shared system wallet recharge helper
+  // Shared system wallet recharge helper (supports online recharge, cardkey, exchange, or overview fallback)
   app.openRecharge = async function (onClosed) {
+    if (!app.data || !app.data.viewer || !app.data.viewer.id) {
+      app.login();
+      return;
+    }
     var currency = app.currencyKey();
-    var currencyName = app.currencyName();
     try {
       var res = await LS.request('/api/pc/wallet/init');
-      if (!res || res.code !== 1) throw new Error((res && res.msg) || app.t('读取充值配置失败'));
-      var wallet = res.data || {};
-      var hasRechargeTab = (wallet.tabs || []).some(function (t) { return t.key === 'recharge'; });
-      var supportsCurrency = (wallet.recharge || []).some(function (t) { return t.key === currency; });
-      if (!hasRechargeTab || !supportsCurrency) {
-        throw new Error(app.t('站点当前未开放 {$name} 在线充值，请联系管理员', { name: currencyName }));
-      }
+      var wallet = (res && res.code === 1 && res.data) ? res.data : {};
+      var tabs = wallet.tabs || [];
+      var hasTab = function (k) { return tabs.some(function (t) { return t.key === k; }); };
+      var supportsDirectRecharge = hasTab('recharge') && (wallet.recharge || []).some(function (t) { return t.key === currency; });
+
       if (!window.LSWallet) {
         await new Promise(function (resolve, reject) {
           LS.utils.loadJS('/pc/js/wallet.js', {
             id: 'usdfan-ad-wallet',
             onload: resolve,
-            onerror: function () { reject(new Error(app.t('系统充值组件加载失败'))); }
+            onerror: function () { reject(new Error(app.t('系统钱包组件加载失败'))); }
           });
         });
       }
+
+      var targetTab = supportsDirectRecharge
+        ? 'recharge'
+        : (hasTab('cardkey') ? 'cardkey' : (hasTab('exchange') ? 'exchange' : 'overview'));
+      var openOpts = supportsDirectRecharge ? { rechargeCurrencyKey: currency } : {};
+
       var seen = false;
       var obs = new MutationObserver(function () {
-        if (document.querySelector('.lsw')) {
+        var modalNode = document.getElementById('ls-wallet-modal') || document.querySelector('.lsw');
+        if (modalNode) {
           seen = true;
         } else if (seen) {
           obs.disconnect();
@@ -343,7 +351,8 @@
       setTimeout(function () {
         if (!seen) obs.disconnect();
       }, 10000);
-      window.LSWallet.open('recharge', { rechargeCurrencyKey: currency });
+
+      window.LSWallet.open(targetTab, openOpts);
     } catch (err) {
       app.error(err);
     }

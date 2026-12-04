@@ -413,4 +413,23 @@ mod integration_tests {
         assert!(paused_flag.get());
         assert!(notified_flag.get());
     }
+
+    #[test]
+    fn test_list_currencies_filters_out_rank_stat_counters() {
+        set_mock_host(|op, _| match op {
+            "currency.list" => Ok(json!([
+                { "key": "credit", "name": "硬币", "enabled": true, "decimals": 0 },
+                { "key": "money", "name": "余额", "enabled": false, "decimals": 2 },
+                { "key": "exp", "name": "经验", "enabled": true, "decimals": 0 },
+                { "key": "sign", "name": "累计签到", "enabled": true, "decimals": 0 },
+                { "key": "recharge_money", "name": "充值余额", "enabled": true, "decimals": 2 },
+                { "key": "usdt", "name": "USDT", "enabled": true, "decimals": 2 }
+            ])),
+            _ => Err(HostError { code: "UNSUPPORTED".into(), message: op.into() }),
+        });
+
+        let list = host::list_currencies().unwrap();
+        let keys: Vec<&str> = list.iter().map(|c| c.key.as_str()).collect();
+        assert_eq!(keys, vec!["credit", "money", "usdt"]);
+    }
 }

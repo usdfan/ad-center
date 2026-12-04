@@ -839,6 +839,21 @@
   line-height: 1.3;
 }
 
+.usdfan-ad-root .ls-ui-render-field,
+.usdfan-ad-modal .ls-ui-render-field {
+  min-height: 40px;
+  background: var(--ua-surface);
+  border-color: var(--ua-border);
+  border-radius: var(--ua-radius);
+}
+
+.usdfan-ad-root .ls-ui-render-field:is(.is-focus, .is-open),
+.usdfan-ad-modal .ls-ui-render-field:is(.is-focus, .is-open) {
+  border-color: var(--ua-primary);
+  outline: none;
+  box-shadow: none;
+}
+
 .usdfan-ad-filter-bar {
   display: flex;
   align-items: center;
@@ -850,11 +865,14 @@
 .usdfan-ad-filter-bar > input[type=text] {
   flex: 1;
   min-width: 200px;
+  width: auto;
 }
 
 .usdfan-ad-filter-bar > select,
+.usdfan-ad-filter-bar > .ls-ui-render-field,
 .usdfan-ad-filter-bar > .ls-ui-render-wrap {
-  width: 170px;
+  width: 176px;
+  flex: 0 0 176px;
 }
 
 .usdfan-ad-table-scroll {
