@@ -1,0 +1,23 @@
+{
+  "name": "竞价广告中心",
+  "title": "竞价广告中心设置",
+  "fields": [
+    {
+      "type": "notice",
+      "content": "结算币种、PC/移动端信息流开关与最低起投日预算、信息流插入间隔及 UID 黑名单均可在前台广告中心管理视图（/ad-center/slots 与 /ad-center/blacklist）直接配置。"
+    },
+    {
+      "id": "usdfan_ad_route",
+      "type": "text",
+      "title": "页面路由",
+      "default": "/ad-center"
+    },
+    {
+      "id": "usdfan_ad_title",
+      "i18n": true,
+      "type": "text",
+      "title": "页面标题",
+      "default": "广告中心"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "module": {
+    "id": "usdfan-pc-page-ad-center",
+    "version": "2.0.0",
+    "display-name": "竞价广告中心",
+    "summary": "PC 与移动端信息流按日预算实时竞价排位、24h 滚动续费、折算补差抢位、UID 黑名单与数据统计。"
+  },
+  "catalog": {
+    "module-type": "page",
+    "platform": "pc",
+    "author": "usd.fan",
+    "author-uri": "https://usd.fan",
+    "price": {
+      "amount": "0",
+      "price-type": "cny"
+    },
+    "private": false,
+    "lightsns-version": "01735",
+    "logo": "catalog/logo.svg",
+    "cover": "catalog/cover.svg",
+    "page-route": {
+      "path": "/ad-center",
+      "title": "广告中心",
+      "option-key": "usdfan_ad_route",
+      "sub-routes": [
+        { "name": "mine", "path": "/mine", "title": "我的广告" },
+        { "name": "statistics", "path": "/statistics", "title": "数据统计" },
+        { "name": "manage", "path": "/manage", "title": "投放监控" },
+        { "name": "slots", "path": "/slots", "title": "版位与底价" },
+        { "name": "blacklist", "path": "/blacklist", "title": "黑名单管理" },
+        { "name": "logs", "path": "/logs", "title": "操作与扣费日志" }
+      ]
+    }
+  },
+  "runtime": {
+    "component": "backend/module.wasm"
+  }
+}
