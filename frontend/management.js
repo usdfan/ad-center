@@ -252,20 +252,7 @@
           e(c.name) + ' (' + e(c.key) + ' · ' + c.decimals + t('位小数') + ')</option>';
       }).join('');
 
-      var curVer = (window.module && window.module.version) || '';
-
       box.innerHTML =
-        '<div class="usdfan-ad-update-banner">' +
-        '<div class="usdfan-ad-update-head">' +
-        '<div>' +
-        '<h3>' + t('版本与 GitHub 在线更新') + '</h3>' +
-        '<p class="usdfan-ad-muted">' + t('当前版本 v{$ver} · 连接公开仓库 usdfan/ad-center Releases 在线检测与一键热升级', { ver: e(curVer) }) + '</p>' +
-        '</div>' +
-        '<button type="button" class="usdfan-ad-btn usdfan-ad-btn-secondary" data-action="check-github-update"><i class="remix-icon ri-download-cloud-2-line" aria-hidden="true"></i><span>' + t('检查 GitHub 更新') + '</span></button>' +
-        '</div>' +
-        '<div class="usdfan-ad-update-result" data-ua="update-status" hidden></div>' +
-        '</div>' +
-
         '<form data-form="save-config" class="usdfan-ad-config-form">' +
         '<div class="usdfan-ad-config-section">' +
         '<h3>' + t('全局结算货币') + '</h3>' +
@@ -820,84 +807,6 @@
         }
         if (action === 'manual-ban') {
           openBanModal('', 0);
-          return;
-        }
-        if (action === 'check-github-update') {
-          var stBox = app.body.querySelector('[data-ua=update-status]');
-          if (!stBox) return;
-          stBox.hidden = false;
-          stBox.innerHTML = '<span class="usdfan-ad-muted">' + t('正在向 GitHub 查询最新发布版本…') + '</span>';
-          el.disabled = true;
-          try {
-            var info = await app.api('check_update');
-            state.updateInfo = info;
-            if (!info.has_update) {
-              stBox.innerHTML = '<span>' + t('当前已是最新版本 v{$cur}（GitHub 最新 Release：v{$lat}）', { cur: e(info.current_version), lat: e(info.latest_version) }) + '</span>';
-            } else {
-              stBox.innerHTML =
-                '<div class="usdfan-ad-update-found">' +
-                '<div><strong>' + t('发现新版本：v{$cur} -> v{$lat}', { cur: e(info.current_version), lat: e(info.latest_version) }) + '</strong>' +
-                (info.release_notes ? '<p class="usdfan-ad-muted">' + e(info.release_notes) + '</p>' : '') +
-                '</div>' +
-                (info.has_package
-                  ? '<button type="button" class="usdfan-ad-btn" data-action="apply-github-update">' + t('一键在线升级至 v{$lat}', { lat: e(info.latest_version) }) + '</button>'
-                  : '<a class="usdfan-ad-btn usdfan-ad-btn-secondary" href="' + e(info.html_url) + '" target="_blank" rel="noopener">' + t('查看 GitHub 构建进度') + '</a>') +
-                '</div>';
-            }
-          } finally {
-            if (el.isConnected) el.disabled = false;
-          }
-          return;
-        }
-        if (action === 'apply-github-update') {
-          var uInfo = state.updateInfo || {};
-          app.confirm(
-            t('确认在线热升级'),
-            t('将从 GitHub Releases 自动拉取 v{$lat} 安装包并在线覆盖更新（保留现有在投数据与配置），确认继续吗？', { lat: uInfo.latest_version || '' }),
-            async function () {
-              el.disabled = true;
-              el.textContent = t('正在拉取安装包…');
-              try {
-                var pkg = await app.api('fetch_update_package');
-                var bin = window.atob(pkg.base64);
-                var bytes = new Uint8Array(bin.length);
-                for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-                var file = new File([bytes], pkg.file_name, { type: 'application/octet-stream' });
-                var form = new FormData();
-                form.append('module_file', file);
-
-                el.textContent = t('正在热更新模块…');
-                var adminBase = ((window.ls && window.ls.admin_path) || '/admin').replace(/\/$/, '');
-                var uploadRes = await new Promise(function (resolve) {
-                  var xhr = new XMLHttpRequest();
-                  xhr.open('POST', adminBase + '/api/Module/Upload');
-                  if (window.LS && LS.i18n && typeof LS.i18n.setHeaders === 'function') LS.i18n.setHeaders(xhr);
-                  xhr.timeout = 180000;
-                  xhr.onload = function () {
-                    var parsed = null;
-                    try { parsed = JSON.parse(xhr.responseText); } catch (_) {}
-                    resolve({ status: xhr.status, body: parsed });
-                  };
-                  xhr.onerror = function () { resolve({ status: 0, body: null }); };
-                  xhr.send(form);
-                });
-
-                if (uploadRes.status >= 200 && uploadRes.status < 300 && uploadRes.body && uploadRes.body.code === 1) {
-                  app.toast(t('已在线升级至 v{$ver}，正在刷新工作台…', { ver: pkg.version }));
-                  setTimeout(function () { location.reload(); }, 900);
-                } else {
-                  // Redirect to /admin module page where AdminX session & DPoP live natively
-                  window.location.href = adminBase + '#page=modpage-usdfan-pc-page-ad-center&autoupdate=1';
-                }
-              } catch (err) {
-                if (el.isConnected) {
-                  el.disabled = false;
-                  el.textContent = t('重试在线升级');
-                }
-                app.error(err);
-              }
-            }
-          );
           return;
         }
         if (action === 'unban-uid') {

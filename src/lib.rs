@@ -4,7 +4,6 @@ pub mod feed;
 pub mod host;
 pub mod money;
 pub mod schema;
-pub mod updater;
 
 use serde_json::{json, Value};
 
@@ -101,11 +100,6 @@ pub fn dispatch(event: &str, input: &Value) -> Result<Value, String> {
         "unban_user" => admin::handle_unban_user(input),
         "blacklist_list" => admin::handle_blacklist_list(input),
         "audit_logs" => admin::handle_audit_logs(input),
-
-        // Admin panel & GitHub online updater
-        "admin.page" => updater::handle_admin_page(input),
-        "check_update" => updater::handle_check_update(input),
-        "fetch_update_package" => updater::handle_fetch_update_package(input),
 
         other => Err(format!("未知的广告中心事件：{}", other)),
     }

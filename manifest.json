@@ -1,7 +1,7 @@
 {
   "module": {
     "id": "usdfan-pc-page-ad-center",
-    "version": "2.0.3",
+    "version": "2.0.4",
     "display-name": "竞价广告中心",
     "summary": "PC 与移动端信息流按日预算实时竞价排位、24h 滚动续费、折算补差抢位、UID 黑名单与数据统计。"
   },
@@ -18,11 +18,6 @@
     "lightsns-version": "01735",
     "logo": "catalog/logo.svg",
     "cover": "catalog/cover.svg",
-    "admin-page": {
-      "title": "竞价广告中心",
-      "icon": "remix-icon ri-funds-box-line",
-      "settings-entry": true
-    },
     "page-route": {
       "path": "/ad-center",
       "title": "广告中心",
